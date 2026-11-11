@@ -7,6 +7,7 @@ import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/be-vietnam-pro/700.css";
 import "@fontsource/be-vietnam-pro/800.css";
 import "./(frontend)/globals.css";
+import { connection } from "next/server";
 import site from "@/site.config.mjs";
 import Loi404 from "@/components/trang/Loi404";
 import TheoDoiSuKien from "@/components/chung/TheoDoiSuKien";
@@ -19,7 +20,9 @@ export const metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
-export default function GlobalNotFound() {
+export default async function GlobalNotFound() {
+  // Render lúc có request (đọc hotline, dịch vụ từ CMS), không dựng sẵn lúc build: build trong Docker không có database.
+  await connection();
   return (
     <html lang="vi">
       <body>
